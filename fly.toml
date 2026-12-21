@@ -1,0 +1,24 @@
+# Fly.io deployment config (24/7 background worker + persistent SQLite volume)
+# Run once:
+#   fly launch --no-deploy
+#   fly volumes create bot_data --size 1
+#   fly secrets set DISCORD_TOKEN=... DISCORD_CLIENT_ID=... DISCORD_GUILD_ID=... DISCORD_CHANNEL_ID=...
+#   fly deploy
+
+app = "clipnetwork-bot"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DATABASE_PATH = "/app/data/campaigns.db"
+
+[mounts]
+  source = "bot_data"
+  destination = "/app/data"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

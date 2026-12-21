@@ -1,0 +1,22 @@
+services:
+  - type: worker
+    name: clipnetwork-bot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    disk:
+      name: bot-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /app/data/campaigns.db
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+      - key: DISCORD_CHANNEL_ID
+        sync: false
+      - key: DISCORD_PING_ROLE_IDS
+        sync: false

@@ -1,0 +1,12 @@
+services:
+  clipping-bot:
+    build: .
+    container_name: clipnetwork-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_PATH: /app/data/campaigns.db
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config:ro
