@@ -22,6 +22,5 @@ COPY --from=builder /app/dist ./dist
 COPY config ./config
 
 RUN mkdir -p /app/data
-VOLUME ["/app/data"]
 
 CMD ["node", "dist/index.js"]
